@@ -200,7 +200,9 @@ second, and connects the container-style definitions with ordinary recursive def
 through \emph{transfer lemmas}, from which standard theorems about lists follow without
 induction (\S\ref{sec:coq}).\footnote{The Coq sources that accompanied \cite{Prince10} are
 kept in the \texttt{legacy} folder of the repository given in \S\ref{sec:notation}.}  The
-interface reading (\S\ref{sec:agents} and \S\ref{sec:agents-verif}) is new.
+interface reading (\S\ref{sec:agents} and \S\ref{sec:agents-verif}) is new.  Containers also
+underpin the treatment of finitary data in the standard library of Anthropic's Rattle
+language \cite{Rattle26}; \S\ref{sec:related} describes the connection.
 
 \subsection{Notation and conventions}\label{sec:notation}
 
@@ -1871,6 +1873,20 @@ underpinning of the ellipsis technique in \cite{PrinceGhaniMcBride08}, of which 
 present paper is a continuation.  Generic programming with containers and universes is
 treated in \cite{AltenkirchMcBrideMorris07,Morris07}.
 
+\paragraph{Containers in Rattle.}  Rattle \cite{Rattle26}, a Rust-like dependently typed
+language whose contracts and proofs are written in the cubical proof assistant AnTT, bases
+its standard library's treatment of finitary data on containers.  Its module
+\texttt{std.Former}, citing \cite{AbbottAltenkirchGhani05}, describes a type former by a
+type of shapes, an arity for each shape and an equivalence between $F\,X$ and a shape paired
+with a row of that many children; positions are the finite type $\texttt{At}\,n$, shapes are
+recovered as $F\,1$, and formers are closed under products, sums, composition and lists of
+a former, the last being the list-shaped interfaces $\List \circ K$ of
+\S\ref{sec:listshaped}.  Since every former stores its children in one flat row, its map to
+that row is the cartesian, shape-collapsing morphism that $\fn{flatten}$ is for trees
+(\S\ref{sec:trees}).  \texttt{std.Former} does not provide morphisms between formers, which
+are the subject of the present paper; \S\ref{sec:conclusion} describes how its decision
+procedure could be carried over.
+
 \paragraph{Typed agentic AI.}  The gap between untyped LLM output and typed components is
 addressed in practice by structured-output APIs that constrain generation to a JSON schema
 \cite{OpenAIStructured24} and by tool protocols such as the Model Context Protocol
@@ -1975,6 +1991,18 @@ observation, and the corresponding completeness theorem, remain to be worked out
 port, using its \coq{omega} tactic, would bring the procedure to the proof assistant in
 which much machine-generated mathematics is currently checked
 \cite{Harmonic25,AlphaProof25}.
+
+\paragraph{A port to AnTT.}  The development could equally be carried over to AnTT
+\cite{Rattle26} with little change of method.  A morphism between formers is a map on
+shapes together with, for each shape, a map from the positions of the target's arity to
+those of the source's; the representation theorem is AnTT's lemma \texttt{map-positions},
+which rebuilds a value from the generic element \texttt{positions}; and AnTT's
+\texttt{omega}, a decision procedure for linear arithmetic over its native numbers, can take
+the place of \coq{lia} once the unary counts of \texttt{std.Former} are related to those
+numbers.  Function extensionality is a theorem of AnTT's cubical type theory, so the
+extensionality hypothesis needed in \S\ref{sec:bridge} would disappear, and the adapter
+laws of \S\ref{sec:agents-verif} could be stated as contracts of Rattle programs that
+implement agent plumbing.
 
 \section*{Acknowledgements}
 

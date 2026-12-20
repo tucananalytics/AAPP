@@ -102,6 +102,13 @@ Prince RCS.
 \newblock Aspects of the Theory of Containers within Automated Theorem Proving.
 \newblock Ph.D. thesis, University of Nottingham, 2010.
 
+\bibitem{Rattle26}
+{Anthropic}.
+\newblock Rattle and {AnTT}: a {R}ust-like dependently typed language and its
+  proof assistant.
+\newblock Research preview, \url{https://github.com/anthropics/rattle}, commit
+  3237c14, 17 December 2026, 2026.
+
 \bibitem{McBrideMcKinna04}
 McBride C, McKinna J.
 \newblock The View from the Left.
